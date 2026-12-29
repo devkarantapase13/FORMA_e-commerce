@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#ffffff">
+<title>Forma — Objects for a better workday</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="announcement">A little more room to create. Free delivery on orders above ₹500.</div>
+<header class="site-header">
+  <a class="brand" href="#"><span class="brand-mark">f.</span><span>forma<span class="brand-dot">.</span></span></a>
+  <nav><a href="#shop">Shop</a><a href="#story">Our approach</a><a href="#footer">Contact</a></nav>
+  <div class="header-actions"><a class="account-link" id="accountLink" href="account.html">Sign in</a><button class="cart-trigger" id="openCart" aria-label="Open shopping cart">Bag <span id="cartCount">0</span> <span class="bag-icon">↗</span></button></div>
+</header>
+<main>
+<section class="hero">
+  <div class="hero-copy">
+    <p class="eyebrow"><span class="eyebrow-line"></span> THE EVERYDAY EDIT · 2026</p>
+    <h1>Make space<br>for <em>good ideas.</em></h1>
+    <p class="hero-sub">Thoughtful objects for focused work, creative rituals and the little moments in between.</p>
+    <a class="primary-btn" href="#shop">Explore the collection <span>↗</span></a>
+    <div class="hero-note"><span class="note-star">✳</span><span>Designed for your desk.<br><b>Made for your everyday.</b></span></div>
+  </div>
+  <div class="hero-visual">
+    <div class="hero-image-main"><img src="assets/product-04.jpg" alt="Walnut desk organiser"></div>
+    <div class="hero-image-small"><img src="assets/product-01.jpg" alt="Linen hardcover journal"></div>
+    <div class="hero-stamp">LESS CLUTTER<br><b>MORE CLARITY</b><span>✳</span></div>
+    <div class="hero-caption">THE WORKSPACE COLLECTION <span>01 / 04</span></div>
+  </div>
+</section>
+<section class="trust-strip"><div><b>24+</b><span>thoughtful finds</span></div><i></i><div><b>Made to last</b><span>quality over clutter</span></div><i></i><div><b>Easy returns</b><span>hassle-free shopping</span></div></section>
+<section class="shop-section" id="shop">
+  <div class="section-heading"><div><p class="eyebrow">THE FORMA COLLECTION</p><h2>Find your <em>flow.</em></h2></div><p class="section-intro">Small upgrades. Better everyday rituals.<br>Find the pieces that make your space yours.</p></div>
+  <div class="shop-tools">
+    <div class="filters" id="filters">
+      <button class="filter active" data-category="All">All pieces <span>24</span></button>
+      <button class="filter" data-category="Stationery">Stationery</button>
+      <button class="filter" data-category="Writing">Writing</button>
+      <button class="filter" data-category="Tech">Tech</button>
+      <button class="filter" data-category="Organisation">Organisation</button>
+      <button class="filter" data-category="Lighting">Lighting</button>
+      <button class="filter" data-category="Decor">Decor</button>
+      <button class="filter" data-category="Lifestyle">Lifestyle</button>
+      <button class="filter" data-category="Desk setup">Desk setup</button>
+    </div>
+    <label class="search-box"><span>⌕</span><input id="searchInput" type="search" placeholder="Search the collection…" aria-label="Search products"></label>
+  </div>
+  <div class="results-line"><span id="resultsCount">24 objects</span><span>CURATED FOR YOUR EVERYDAY</span></div>
+  <div class="product-grid" id="productGrid"></div>
+</section>
+<section class="manifesto" id="story"><div class="manifesto-symbol">f.</div><div><p class="eyebrow">A NOTE FROM FORMA</p><h2>Better spaces make<br><em>room for better things.</em></h2></div><p>We believe the things around you should earn their place. That’s why every Forma find is chosen for its thoughtful design, everyday usefulness and ability to make a workspace feel a little more like you.</p></section>
+<section class="newsletter"><div><p class="eyebrow">THE GOOD DESK LETTER</p><h2>A little inspiration,<br><em>delivered occasionally.</em></h2></div><form id="newsletterForm"><input type="email" placeholder="Your email address" required><button type="submit">Join the list ↗</button><small id="newsletterMessage">No noise. Just considered finds and fresh ideas.</small></form></section>
+</main>
+<footer id="footer"><a class="brand" href="#"><span class="brand-mark">f.</span><span>forma<span class="brand-dot">.</span></span></a><span>Objects for a better workday.</span><span>© 2026 FORMA STUDIO</span></footer>
+
+<div class="drawer-backdrop" id="drawerBackdrop"></div>
+<aside class="cart-drawer" id="cartDrawer" aria-label="Shopping cart" aria-hidden="true">
+  <div class="drawer-head"><div><p class="eyebrow">YOUR SELECTION</p><h2>Your bag <span id="drawerCount">(0)</span></h2></div><button class="icon-btn" id="closeCart" aria-label="Close cart">✕</button></div>
+  <div class="cart-items" id="cartItems"></div>
+  <div class="cart-bottom">
+    <div class="delivery-hint" id="deliveryHint"></div>
+    <div class="totals-row"><span>Subtotal</span><b id="subtotal">₹0</b></div>
+    <div class="totals-row"><span>Delivery</span><b id="delivery">₹0</b></div>
+    <div class="totals-row grand"><span>Total</span><b id="grandTotal">₹0</b></div>
+    <button class="checkout-btn" id="checkoutBtn" disabled>Preview checkout <span>↗</span></button>
+    <p class="demo-note">Secure-feeling preview · No payment is collected</p>
+  </div>
+</aside>
+<dialog id="deliveryDialog" class="checkout-dialog wide-dialog">
+  <button class="icon-btn dialog-close" data-close-dialog="deliveryDialog" aria-label="Close">✕</button>
+  <div class="checkout-steps"><span class="current">01 <b>Delivery</b></span><i></i><span>02 <b>Payment</b></span><i></i><span>03 <b>Review</b></span></div>
+  <p class="eyebrow">ALMOST YOURS</p><h2 class="flow-title">Where should we <em>send it?</em></h2>
+  <p class="dialog-copy left-copy">Add your delivery details to continue. All fields marked * are required.</p>
+  <form id="addressForm" class="checkout-form">
+    <label>Full name *<input name="fullName" autocomplete="name" required placeholder="Your full name"></label>
+    <label>Mobile number *<input name="mobile" inputmode="numeric" pattern="[6-9][0-9]{9}" maxlength="10" required placeholder="10-digit mobile number"></label>
+    <label>Email address *<input name="email" type="email" autocomplete="email" required placeholder="you@example.com"></label>
+    <label class="span-two">House / flat, street and area *<input name="address" autocomplete="street-address" required placeholder="House no., street, area"></label>
+    <label>City *<input name="city" autocomplete="address-level2" required placeholder="City"></label>
+    <label>State *<input name="state" autocomplete="address-level1" required placeholder="State"></label>
+    <label>PIN code *<input name="pin" inputmode="numeric" pattern="[0-9]{6}" maxlength="6" autocomplete="postal-code" required placeholder="6-digit PIN code"></label>
+    <div class="form-actions span-two"><button type="button" class="text-back" data-close-dialog="deliveryDialog">← Back to bag</button><button class="primary-btn" type="submit">Continue to payment <span>↗</span></button></div>
+  </form>
+</dialog>
+
+<dialog id="paymentDialog" class="checkout-dialog wide-dialog">
+  <button class="icon-btn dialog-close" data-close-dialog="paymentDialog" aria-label="Close">✕</button>
+  <div class="checkout-steps"><span class="done">✓ <b>Delivery</b></span><i></i><span class="current">02 <b>Payment</b></span><i></i><span>03 <b>Review</b></span></div>
+  <p class="eyebrow">YOUR WAY TO PAY</p><h2 class="flow-title">Choose a <em>payment method.</em></h2>
+  <div class="payment-layout">
+    <form id="paymentForm" class="payment-options">
+      <label class="payment-option"><input type="radio" name="payment" value="UPI" checked><span class="payment-symbol">UPI</span><span><b>UPI</b><small>Google Pay, PhonePe, Paytm (demo selection)</small></span></label>
+      <label class="payment-option"><input type="radio" name="payment" value="Cash on Delivery"><span class="payment-symbol">₹</span><span><b>Cash on Delivery</b><small>Pay when your order arrives</small></span></label>
+      <label class="payment-option"><input type="radio" name="payment" value="Net Banking"><span class="payment-symbol">▤</span><span><b>Net Banking</b><small>Choose your bank on a real checkout (not connected)</small></span></label>
+      <p class="safe-note">Demo checkout only. No card number, CVV, UPI PIN or banking credentials are requested.</p>
+      <div class="form-actions"><button type="button" class="text-back" id="backToAddress">← Edit address</button><button class="primary-btn" type="submit">Review order <span>↗</span></button></div>
+    </form>
+    <aside class="checkout-side-summary"><p class="eyebrow">ORDER TOTAL</p><div id="paymentOrderItems"></div><div class="totals-row"><span>Subtotal</span><b id="paymentSubtotal">₹0</b></div><div class="totals-row"><span>Delivery</span><b id="paymentDelivery">₹0</b></div><div class="totals-row grand"><span>Total</span><b id="paymentTotal">₹0</b></div></aside>
+  </div>
+</dialog>
+
+<dialog id="reviewDialog" class="checkout-dialog wide-dialog">
+  <button class="icon-btn dialog-close" data-close-dialog="reviewDialog" aria-label="Close">✕</button>
+  <div class="checkout-steps"><span class="done">✓ <b>Delivery</b></span><i></i><span class="done">✓ <b>Payment</b></span><i></i><span class="current">03 <b>Review</b></span></div>
+  <p class="eyebrow">ONE LAST LOOK</p><h2 class="flow-title">Your order, <em>beautifully sorted.</em></h2>
+  <div class="review-grid"><section><h3>Delivery address</h3><div id="reviewAddress" class="review-panel"></div><h3>Payment method</h3><div id="reviewPayment" class="review-panel"></div><h3>Items</h3><div id="reviewItems" class="review-panel"></div></section><aside class="checkout-side-summary"><p class="eyebrow">PAYMENT SUMMARY</p><div class="totals-row"><span>Subtotal</span><b id="reviewSubtotal">₹0</b></div><div class="totals-row"><span>Delivery</span><b id="reviewDelivery">₹0</b></div><div class="totals-row grand"><span>Total</span><b id="reviewTotal">₹0</b></div><p class="safe-note">This is a demonstration order. No payment will be collected.</p></aside></div>
+  <div class="form-actions"><button type="button" class="text-back" id="backToPayment">← Back to payment</button><button class="primary-btn" id="placeDemoOrder" type="button">Place demo order <span>↗</span></button></div>
+</dialog>
+
+<dialog id="confirmationDialog" class="checkout-dialog confirmation-dialog">
+  <button class="icon-btn dialog-close" data-close-dialog="confirmationDialog" aria-label="Close">✕</button>
+  <div class="success-mark">✓</div><p class="eyebrow">ORDER PREVIEW COMPLETE</p><h2>Thank you for<br><em>shopping Forma.</em></h2>
+  <p class="dialog-copy">Your demo order has been created successfully. No payment was processed and no parcel will be dispatched.</p>
+  <div class="order-id">DEMO ORDER ID <b id="demoOrderId">FORMA-DEMO</b></div>
+  <button class="primary-btn full" id="finishOrder">Continue exploring <span>↗</span></button>
+</dialog>
+<div class="toast" id="toast" role="status"></div>
+<script src="app.js"></script>
+</body></html>
